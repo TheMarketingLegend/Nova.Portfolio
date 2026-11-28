@@ -152,14 +152,14 @@
     <p class="sub">A website and a content engine, built to work together: one gives your brand a home, the other keeps it in front of people every week.</p>
     <div class="reels">
       <article class="card">
-        <div class="player"><video controls playsinline preload="none" poster="media/luxe-roots.jpg" src="media/luxe-roots.mp4" aria-label="Luxé Roots website walkthrough"></video></div>
+        <div class="player"><video class="auto" controls muted loop playsinline preload="metadata" poster="media/luxe-roots.jpg" src="media/luxe-roots.mp4" aria-label="Luxé Roots website walkthrough"></video></div>
         <div class="body">
           <h3>Luxé Roots · Hair care website</h3>
           <p>A luxury hair-care brand site: an editorial landing page, a five-step product ritual and product pages that feel as considered as the products themselves.</p>
         </div>
       </article>
       <article class="card">
-        <div class="player"><video controls playsinline preload="none" poster="media/nova-pipeline.jpg" src="media/nova-pipeline.mp4" aria-label="Nova video pipeline demo"></video></div>
+        <div class="player"><video class="auto" controls muted loop playsinline preload="metadata" poster="media/nova-pipeline.jpg" src="media/nova-pipeline.mp4" aria-label="Nova video pipeline demo"></video></div>
         <div class="body">
           <h3>Nova · Automated video pipeline</h3>
           <p>Pick a source video, set fonts, captions and background, then launch. Nova cuts it into captioned vertical parts, ready to post across Reels, TikTok and Shorts.</p>
@@ -260,6 +260,23 @@
         p.replaceChildren(f);
       });
     });
+  })();
+
+  // Autoplay the featured videos (muted, as browsers require) while they are on screen.
+  (function () {
+    var vids = Array.prototype.slice.call(document.querySelectorAll("video.auto"));
+    if (!vids.length) return;
+    function playAll() { vids.forEach(function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }); }
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+          else e.target.pause();
+        });
+      }, { threshold: 0.35 });
+      vids.forEach(function (v) { io.observe(v); });
+    }
+    document.querySelectorAll('a[href="#reels"]').forEach(function (a) { a.addEventListener("click", playAll); });
   })();
 </script>
 </body>
