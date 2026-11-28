@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova | Kyle Bush, Websites &amp; Video</title>
+<meta name="description" content="Kyle Bush builds luxury brand websites and runs Nova, an automated pipeline that turns your footage into polished Reels, TikToks and Shorts. Two free Reels to start.">
+<meta property="og:title" content="Kyle Bush | Websites &amp; Video">
+<meta property="og:description" content="Luxury brand websites and automated short-form video. Two free Reels to start.">
+<meta property="og:image" content="media/luxe-roots.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<!-- ============ EDIT ME ============
+     The two featured videos live in media/ (luxe-roots.mp4, nova-pipeline.mp4); replace the files to update them.
+     For the gaming reel, paste a YouTube video id into "youtube"; until then the Streamable id is used. -->
+<script>
+  window.SITE = {
+    name: "Kyle Bush",
+    phone: "619-629-8366",
+    email: "kylebush881@gmail.com",
+    reels: {
+      gaming: { youtube: "", streamable: "qfa6dz" }
+    }
+  };
+</script>
+<style>
+  :root {
+    --bg: #0b0a09; --bg2: #12100e; --ink: #f4efe6; --muted: #b3aa9c; --dim: #8d8478;
+    --gold: #c8a66a; --gold2: #e6cc97; --glass: rgba(255,255,255,.045); --edge: rgba(230,204,151,.22);
+    --serif: "Playfair Display", Georgia, serif; --sans: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(900px 600px at 85% -10%, rgba(200,166,106,.16), transparent 60%),
+      radial-gradient(700px 500px at -10% 40%, rgba(200,166,106,.08), transparent 60%);
+  }
+  a { color: var(--gold2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  @media (max-width: 600px) { .wrap { padding: 0 16px; } }
+
+  nav { position: sticky; top: 0; z-index: 5; background: rgba(11,10,9,.82); border-bottom: 1px solid rgba(230,204,151,.1); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { font: 500 20px var(--serif); letter-spacing: .02em; color: var(--ink); }
+  .brand span { color: var(--gold); }
+  nav .links { display: flex; gap: 22px; font-size: 14px; }
+  nav .links a { color: var(--muted); }
+  nav .links a:hover { color: var(--ink); text-decoration: none; }
+  @media (max-width: 640px) { nav .links a:not(.cta-sm) { display: none; } }
+  .cta-sm { color: var(--bg) !important; background: var(--gold); padding: 7px 14px; border-radius: 999px; font-weight: 600; }
+
+  header.hero { padding: 96px 0 72px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold2); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #9fd9a8; box-shadow: 0 0 0 4px rgba(159,217,168,.15); }
+  h1 { font: 400 clamp(40px, 7vw, 76px)/1.05 var(--serif); margin: 18px 0 20px; letter-spacing: -.01em; text-wrap: balance; }
+  h1 em { color: var(--gold2); }
+  .lede { font-size: clamp(17px, 2.2vw, 20px); color: var(--muted); max-width: 640px; margin: 0 0 34px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; font-weight: 600; font-size: 15px; }
+  .btn.primary { background: var(--gold); color: var(--bg); }
+  .btn.ghost { border: 1px solid var(--edge); color: var(--ink); background: var(--glass); }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+
+  section { padding: 72px 0; border-top: 1px solid rgba(230,204,151,.08); }
+  h2 { font: 400 clamp(30px, 4.4vw, 44px)/1.15 var(--serif); margin: 0 0 12px; }
+  .sub { color: var(--muted); margin: 0 0 40px; max-width: 620px; }
+
+  .reels { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 820px) { .reels { grid-template-columns: 1fr; } }
+  .card { background: var(--glass); border: 1px solid var(--edge); border-radius: 20px; overflow: hidden; }
+  .player { position: relative; aspect-ratio: 16 / 9; background: #000; }
+  .player video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+  .card.mini { margin-top: 24px; display: grid; grid-template-columns: 360px 1fr; align-items: center; }
+  @media (max-width: 820px) { .card.mini { grid-template-columns: 1fr; } }
+  .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .poster {
+    position: absolute; inset: 0; width: 100%; border: 0; cursor: pointer; color: var(--ink);
+    display: grid; place-items: center; font: inherit;
+  }
+  .poster.nova { background: radial-gradient(circle at 30% 30%, #3a2f20, #0e0c0a 70%); }
+  .poster.gaming { background: radial-gradient(circle at 70% 30%, #1d2a3a, #0a0c10 70%); }
+  .play { width: 74px; height: 74px; border-radius: 50%; background: rgba(244,239,230,.12); border: 1px solid rgba(244,239,230,.35); display: grid; place-items: center; transition: transform .25s; }
+  .poster:hover .play { transform: scale(1.08); }
+  .play svg { margin-left: 4px; }
+  .poster .label { position: absolute; left: 18px; bottom: 14px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold2); }
+  .card .body { padding: 22px 24px 26px; }
+  .card h3 { font: 500 22px var(--serif); margin: 0 0 6px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .note { margin-top: 14px !important; font-size: 13.5px !important; color: var(--dim) !important; border-left: 2px solid var(--edge); padding-left: 12px; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 820px) { .grid3 { grid-template-columns: 1fr; } }
+  .tile { padding: 26px; border-radius: 18px; background: var(--glass); border: 1px solid rgba(230,204,151,.14); }
+  .tile .num { font: 400 15px var(--serif); color: var(--gold); font-style: italic; }
+  .tile h3 { font: 600 18px var(--sans); margin: 8px 0 6px; }
+  .tile p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .offer { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; padding: 40px; border-radius: 24px; border: 1px solid var(--edge);
+    background: linear-gradient(135deg, rgba(200,166,106,.14), rgba(255,255,255,.03)); }
+  @media (max-width: 820px) { .offer { grid-template-columns: 1fr; padding: 28px 22px; } }
+  .offer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .offer li { display: flex; gap: 12px; color: var(--ink); }
+  .offer li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 4px; border-radius: 50%; border: 1px solid var(--gold); background: radial-gradient(circle, var(--gold) 35%, transparent 40%); }
+
+  .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 820px) { .tools { grid-template-columns: 1fr; } }
+
+  footer { padding: 72px 0 56px; border-top: 1px solid rgba(230,204,151,.08); }
+  .contact { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+  .small { color: var(--dim); font-size: 13px; margin-top: 46px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Nova</div>
+    <div class="links">
+      <a href="#reels">Work</a>
+      <a href="#process">Process</a>
+      <a href="#offer">Free sample</a>
+      <a class="cta-sm" href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> Available for remote work</div>
+    <h1>Luxury websites and<br><em>video that keeps up</em>.</h1>
+    <p class="lede">I design websites for brands where the details matter, and I run Nova, an automated pipeline that turns your footage into a steady stream of polished Reels, TikToks and Shorts.</p>
+    <div class="btns">
+      <a class="btn primary" href="#reels">See the work</a>
+      <a class="btn ghost" href="#offer">Get 2 free Reels</a>
+    </div>
+  </div>
+</header>
+
+<section id="reels">
+  <div class="wrap">
+    <h2>Featured work</h2>
+    <p class="sub">A website and a content engine, built to work together: one gives your brand a home, the other keeps it in front of people every week.</p>
+    <div class="reels">
+      <article class="card">
+        <div class="player"><video controls playsinline preload="none" poster="media/luxe-roots.jpg" src="media/luxe-roots.mp4" aria-label="Luxé Roots website walkthrough"></video></div>
+        <div class="body">
+          <h3>Luxé Roots · Hair care website</h3>
+          <p>A luxury hair-care brand site: an editorial landing page, a five-step product ritual and product pages that feel as considered as the products themselves.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="player"><video controls playsinline preload="none" poster="media/nova-pipeline.jpg" src="media/nova-pipeline.mp4" aria-label="Nova video pipeline demo"></video></div>
+        <div class="body">
+          <h3>Nova · Automated video pipeline</h3>
+          <p>Pick a source video, set fonts, captions and background, then launch. Nova cuts it into captioned vertical parts, ready to post across Reels, TikTok and Shorts.</p>
+        </div>
+      </article>
+    </div>
+    <article class="card mini">
+      <div class="player" data-reel="gaming">
+        <button class="poster gaming" aria-label="Play the gaming reel">
+          <span class="play"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="label">Gaming · Streamer</span>
+        </button>
+      </div>
+      <div class="body">
+        <h3>Also: gaming &amp; streamer Shorts</h3>
+        <p>The same pipeline cuts fast gameplay clips with bold captions from streams and long videos.</p>
+        <p class="note">This reel was cut automatically from a real-time pull of a live Twitch stream, so the quality is lower than finished work. With the original recording after each stream, the Shorts come out sharp.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Simple for you, consistent every week.</p>
+    <div class="grid3">
+      <div class="tile"><div class="num">01</div><h3>Send your footage</h3><p>A long video, a stream, or a folder of clips from your phone. Whatever you already have.</p></div>
+      <div class="tile"><div class="num">02</div><h3>The pipeline cuts it</h3><p>Automated cutting, captions and vertical formatting turn one source into many short videos.</p></div>
+      <div class="tile"><div class="num">03</div><h3>I finish every frame</h3><p>I review and polish each one by hand, then deliver them ready to post, with covers and a schedule.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="offer">
+  <div class="wrap">
+    <div class="offer">
+      <div>
+        <h2>Start with 2 free Reels</h2>
+        <p class="sub" style="margin-bottom:0">Send me one video or a few clips. I'll turn them into two finished Reels, free, so you can judge the quality before spending anything.</p>
+      </div>
+      <ul>
+        <li>Pay per finished video, never based on views</li>
+        <li>Weekly or monthly packages, with 2 rounds of revisions</li>
+        <li>Fast turnaround, usually within 48 hours</li>
+        <li>Captions, covers and posting schedules included</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="built">
+  <div class="wrap">
+    <h2>Things I've built</h2>
+    <p class="sub">I build tools that run on their own, and I bring that same care to every edit.</p>
+    <div class="tools">
+      <div class="tile"><h3>Luxury brand websites</h3><p>Editorial, product-first sites like Luxé Roots, designed and built end to end.</p></div>
+      <div class="tile"><h3>Outreach engine</h3><p>Finds creators and businesses, writes a personal note to each, and runs itself around the clock.</p></div>
+      <div class="tile"><h3>Cinematic screen recorder</h3><p>Records software demos with smooth camera moves, like the walkthroughs above.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p class="sub" style="margin-bottom:0">Available now, part-time or full-time. Call, text or email and I'll get back to you the same day.</p>
+    <div class="contact">
+      <a class="btn primary" id="tel" href="tel:+16196298366">Call 619-629-8366</a>
+      <a class="btn ghost" id="mail" href="mailto:kylebush881@gmail.com">kylebush881@gmail.com</a>
+    </div>
+    <p class="small">© <span id="yr"></span> Kyle Bush · Websites and short-form video</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var S = window.SITE;
+    document.getElementById("yr").textContent = new Date().getFullYear();
+    var tel = document.getElementById("tel"), mail = document.getElementById("mail");
+    tel.href = "tel:+1" + S.phone.replace(/\D/g, ""); tel.textContent = "Call " + S.phone;
+    mail.href = "mailto:" + S.email + "?subject=" + encodeURIComponent("Short-form video");
+    mail.textContent = S.email;
+
+    function src(r) {
+      if (r.youtube) return "https://www.youtube-nocookie.com/embed/" + r.youtube + "?autoplay=1&rel=0&modestbranding=1";
+      if (r.streamable) return "https://streamable.com/e/" + r.streamable + "?autoplay=1";
+      return "";
+    }
+    document.querySelectorAll(".player[data-reel]").forEach(function (p) {
+      var r = S.reels[p.dataset.reel], url = r && src(r);
+      var btn = p.querySelector(".poster");
+      if (!url) { btn.disabled = true; btn.querySelector(".play").style.opacity = .3; return; }
+      btn.addEventListener("click", function () {
+        var f = document.createElement("iframe");
+        f.src = url; f.allow = "autoplay; fullscreen; picture-in-picture"; f.allowFullscreen = true;
+        f.title = btn.getAttribute("aria-label");
+        p.replaceChildren(f);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
